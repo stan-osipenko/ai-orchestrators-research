@@ -56,6 +56,7 @@ li{margin:4px 0}
 <li><strong>Perplexity остаётся первым по качеству, но это самый дорогой вариант, и бюджет в нём не задаётся.</strong> Уровень усилий официально «не является лимитом расхода», отдельных настроек для дочерних агентов нет. В единственном найденном тесте на одинаковых задачах Perplexity победил, но исследовательская задача стоила около $18 против $0,56 у Manus.</li>
 <li><strong>Abacus недооценён.</strong> У его агента есть собственный режим Auto: «20+ моделей, оптимизация по качеству, цене и скорости», а уровни усилий прямо названы составами моделей разных производителей. Вопрос Astra «связан ли агент с RouteLLM» для закупки уже не главный.</li>
 <li><strong>Astra не сравнила кандидатов с тем, что уже оплачено.</strong> ChatGPT Agent и связка Claude Code + Cowork в независимых тестах идут вровень с Manus и Genspark. Диспетчер добавляет к ним в основном одно: раздачу работы между моделями разных производителей.</li>
+<li><strong>Grok Bot (добавлен 01.12) — не агрегатор.</strong> Это команда автономных агентов только на моделях Grok, за $30 в месяц. Сильна в постоянной рутине с логинами и расписанием, но модели разных производителей не выбирает. В рейтинге 59, место 6.</li>
 <li><strong>Порядок пилота стоит перевернуть.</strong> Сначала дешёвый отсев за ≈$95 (Abacus Pro, Genspark Plus, Manus Pro, ToRun Starter, Perplexity Pro) против контрольной связки на своих подписках. Perplexity Max за $200 покупать на месяц только если он проходит в финал.</li>
 </ol>
 </div>
@@ -70,28 +71,30 @@ li{margin:4px 0}
 <div class="rank base"><span>вне рейтинга: свои подписки*</span><span class="b"><i style="width:68%"></i></span><span class="s">68</span></div>
 <div class="rank"><span>4. Manus</span><span class="b"><i style="width:63%"></i></span><span class="s">63</span></div>
 <div class="rank"><span>5. ToRun</span><span class="b"><i style="width:62%"></i></span><span class="s">62</span></div>
-<div class="rank"><span>6. Flowith 3.0</span><span class="b"><i style="width:54%"></i></span><span class="s">54</span></div>
-<div class="rank"><span>7. Poe Script Bots</span><span class="b"><i style="width:46%"></i></span><span class="s">46</span></div>
+<div class="rank"><span>6. Grok Bot</span><span class="b"><i style="width:59%"></i></span><span class="s">59</span></div>
+<div class="rank"><span>7. Flowith 3.0</span><span class="b"><i style="width:54%"></i></span><span class="s">54</span></div>
+<div class="rank"><span>8. Poe Script Bots</span><span class="b"><i style="width:46%"></i></span><span class="s">46</span></div>
 <p class="note">* Контрольная связка: Claude Code / Cowork и ChatGPT Agent / Codex со своими MCP-коннекторами. Она уже оплачена, поэтому в рейтинг покупки не входит, но именно с ней надо сравнивать любую покупку.</p>
 </div>
 
 <div class="tw"><table>
-<tr><th>Критерий (вес)</th><th class="n">Perplexity</th><th class="n">Genspark</th><th class="n">Abacus</th><th class="n">Свои подписки</th><th class="n">Manus</th><th class="n">ToRun</th><th class="n">Flowith</th><th class="n">Poe</th></tr>
-<tr><td>Свободное поручение → готовый артефакт (20)</td><td class="n">5</td><td class="n">5</td><td class="n">4</td><td class="n">5</td><td class="n">4</td><td class="n">2</td><td class="n">4</td><td class="n">2</td></tr>
-<tr><td>Авто-раздача между моделями разных производителей (20)</td><td class="n">5</td><td class="n">3</td><td class="n">4</td><td class="n">1</td><td class="n">2</td><td class="n">3</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td>Видно, какая модель работала и сколько стоило (10)</td><td class="n">3</td><td class="n">3</td><td class="n">4</td><td class="n">3</td><td class="n">3</td><td class="n">5</td><td class="n">3</td><td class="n">3</td></tr>
-<tr><td>Контроль бюджета (10)</td><td class="n">2</td><td class="n">3</td><td class="n">3</td><td class="n">3</td><td class="n">2</td><td class="n">4</td><td class="n">2</td><td class="n">3</td></tr>
-<tr><td>Инструменты, коннекторы, CRM (15)</td><td class="n">5</td><td class="n">4</td><td class="n">4</td><td class="n">5</td><td class="n">4</td><td class="n">3</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td>Медиа: картинки, видео, голос (10)</td><td class="n">4</td><td class="n">5</td><td class="n">4</td><td class="n">2</td><td class="n">3</td><td class="n">5</td><td class="n">5</td><td class="n">4</td></tr>
-<tr><td>Цена входа (5)</td><td class="n">1</td><td class="n">4</td><td class="n">5</td><td class="n">5</td><td class="n">5</td><td class="n">5</td><td class="n">4</td><td class="n">4</td></tr>
-<tr><td>Независимые свидетельства (10)</td><td class="n">4</td><td class="n">3</td><td class="n">1</td><td class="n">4</td><td class="n">3</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
-<tr><td><strong>Итог из 100</strong></td><td class="n"><strong>82</strong></td><td class="n"><strong>76</strong></td><td class="n"><strong>73</strong></td><td class="n"><strong>68</strong></td><td class="n"><strong>63</strong></td><td class="n"><strong>62</strong></td><td class="n"><strong>54</strong></td><td class="n"><strong>46</strong></td></tr>
+<tr><th>Критерий (вес)</th><th class="n">Perplexity</th><th class="n">Genspark</th><th class="n">Abacus</th><th class="n">Свои подписки</th><th class="n">Manus</th><th class="n">ToRun</th><th class="n">Grok Bot</th><th class="n">Flowith</th><th class="n">Poe</th></tr>
+<tr><td>Свободное поручение → готовый артефакт (20)</td><td class="n">5</td><td class="n">5</td><td class="n">4</td><td class="n">5</td><td class="n">4</td><td class="n">2</td><td class="n">4</td><td class="n">4</td><td class="n">2</td></tr>
+<tr><td>Авто-раздача между моделями разных производителей (20)</td><td class="n">5</td><td class="n">3</td><td class="n">1</td><td class="n">4</td><td class="n">1</td><td class="n">2</td><td class="n">3</td><td class="n">2</td><td class="n">2</td></tr>
+<tr><td>Видно, какая модель работала и сколько стоило (10)</td><td class="n">3</td><td class="n">3</td><td class="n">4</td><td class="n">3</td><td class="n">3</td><td class="n">5</td><td class="n">2</td><td class="n">3</td><td class="n">3</td></tr>
+<tr><td>Контроль бюджета (10)</td><td class="n">2</td><td class="n">3</td><td class="n">3</td><td class="n">3</td><td class="n">2</td><td class="n">4</td><td class="n">1</td><td class="n">2</td><td class="n">3</td></tr>
+<tr><td>Инструменты, коннекторы, CRM (15)</td><td class="n">5</td><td class="n">4</td><td class="n">4</td><td class="n">5</td><td class="n">4</td><td class="n">3</td><td class="n">5</td><td class="n">2</td><td class="n">2</td></tr>
+<tr><td>Медиа: картинки, видео, голос (10)</td><td class="n">4</td><td class="n">5</td><td class="n">4</td><td class="n">4</td><td class="n">2</td><td class="n">3</td><td class="n">5</td><td class="n">5</td><td class="n">4</td></tr>
+<tr><td>Цена входа (5)</td><td class="n">1</td><td class="n">4</td><td class="n">5</td><td class="n">4</td><td class="n">5</td><td class="n">5</td><td class="n">5</td><td class="n">4</td><td class="n">4</td></tr>
+<tr><td>Независимые свидетельства (10)</td><td class="n">4</td><td class="n">3</td><td class="n">1</td><td class="n">4</td><td class="n">3</td><td class="n">0</td><td class="n">3</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td><strong>Итог из 100</strong></td><td class="n"><strong>82</strong></td><td class="n"><strong>76</strong></td><td class="n"><strong>73</strong></td><td class="n"><strong>68</strong></td><td class="n"><strong>63</strong></td><td class="n"><strong>62</strong></td><td class="n"><strong>59</strong></td><td class="n"><strong>54</strong></td><td class="n"><strong>46</strong></td></tr>
 </table></div>
 
 <h3>Что изменилось относительно порядка Astra</h3>
 <ul>
 <li><strong>Genspark и Abacus поменялись местами, но это ничья.</strong> У Genspark есть внешние измерения (xbench 63,5, полевой отчёт Magnet), сильнее медиа и есть работа прямо из Telegram. У Abacus лучше документирован выбор моделей и ниже цена, но независимых тестов я не нашёл ни одного.</li>
 <li><strong>Manus и ToRun почти равны.</strong> Manus дешёвый на задачу, но в сравнении на одинаковых задачах занял последнее место. ToRun даёт самый прозрачный счёт, но это молодой сервис без внешних проверок.</li>
+<li><strong>Grok Bot ниже по другой причине.</strong> Он хорош в том, чего у остальных меньше: постоянные агенты со своим облачным компьютером, вашими логинами, расписанием и обучением по показу. Но по главному критерию — выбор между моделями разных производителей — у него почти ноль, и лимита расхода нет.</li>
 <li><strong>Первое место Perplexity опровергнуть не удалось</strong>, удалось его уточнить: это лучший по качеству и самый слабый по контролю расхода вариант.</li>
 </ul>
 
@@ -204,9 +207,24 @@ li{margin:4px 0}
 <tr><td>Genspark Plus</td><td>$24,99</td><td>10 000 кредитов и недельная бесплатная квота на Standard</td><td>Standard 10–60 кредитов за ход, Ultra 50–500</td><td>Режим Ask First, цена медиа до запуска</td></tr>
 <tr><td>Abacus Pro</td><td>$20</td><td>30 000 кредитов, часть моделей без лимита</td><td>500–1 000 кредитов за задачу агента</td><td>Режим xLow, счётчик кредитов по сообщениям</td></tr>
 <tr><td>Manus Pro</td><td>от $20</td><td>от 4 000 кредитов, 20 задач одновременно</td><td>≈90–110 кредитов (≈$0,5) по мартовскому тесту</td><td>Остаток кредитов</td></tr>
+<tr><td>Grok Premium (с Grok Bot)</td><td>$30</td><td>Grok Bot, Grok Build, генерация картинок и видео, 4× лимит тарифа Plus</td><td>Входит в недельный лимит, сверх него оплата по токенам</td><td>Отдельного лимита расхода на Grok Bot нет (Toolradar, 24.11)</td></tr>
 <tr><td>ToRun Starter</td><td>$9,99</td><td>Лимит Runs по тарифу, BYOK со сниженной комиссией</td><td>Цена показана до запуска каждого шага</td><td>Бюджет и таймаут на каждом шаге</td></tr>
 </table></div>
 <p class="note">Цены задач у Perplexity и Genspark взяты из справки поставщиков, у Manus из одного внешнего теста. Это диапазоны, а не котировки.</p>
+
+<h2>4а. Grok Bot: где он в этой картине</h2>
+<p>Добавлено 01.12.2026 по вопросу владельца исследования. Источники: официальные страницы <a href="https://grok.com/product/bot">Grok Bot</a> и <a href="https://grok.com/pricing">цен</a>, обзоры <a href="https://www.mindstudio.ai/blog/grok-bot-vs-claude-code">MindStudio</a> (14.08 и 31.08), <a href="https://toolradar.com/blog/what-is-grok-bot">Toolradar</a> (ред. 24.11), тест <a href="https://www.micro1.ai/personal-agent-bench">micro1</a>.</p>
+<div class="tw"><table>
+<tr><th>Вопрос</th><th>Что установлено</th></tr>
+<tr><td>Что это</td><td>Постоянные «сотрудники» с ролями. У каждого свой облачный компьютер с браузером, файлами и вашими логинами. Боты работают круглосуточно, передают задачи друг другу, подключаются к созвонам в Meet, Zoom и Teams, запоминают действие после одного показа.</td></tr>
+<tr><td>Цена</td><td>Входит в Premium за $30, Super за $100 и Ultra за $200 в месяц. Отдельно не продаётся. Сверх недельного лимита оплата по токенам, лимита расхода на бота нет.</td></tr>
+<tr><td>Модели</td><td>Только модели Grok от xAI. Выбора между Claude, GPT и Gemini нет.</td></tr>
+<tr><td>Где с ним общаться</td><td>Slack, Microsoft Teams, приложения для macOS и iOS. Telegram на официальной странице не упомянут.</td></tr>
+<tr><td>Согласования</td><td>Вы сами задаёте, какие действия требуют «да»: отправка, расходы, удаление, публикация.</td></tr>
+<tr><td>Самостоятельность против Claude Code</td><td>Независимого замера нет. Обзоры разводят их по режиму работы: Grok Bot — поручил и ушёл, Claude Code и Codex — ведёшь задачу сам. Прямой аналог Claude Code у xAI — Grok Build, и DataCamp считает их по функциям почти одинаковыми.</td></tr>
+<tr><td>Независимые тесты</td><td>micro1 PersonalAgentBench: 65% выполнения и 65% «доверенного» выполнения на 20 заданиях, середина таблицы при среднем 68%. Слабые места: приоритеты, опора на факты, действия в чужих аккаунтах.</td></tr>
+</table></div>
+<p><strong>Вывод.</strong> Grok Bot решает другую задачу, чем агрегатор. Его брать, если нужен агент, который сидит на постоянной рутине с логинами и расписанием и приходит только за согласованием. Если цель — чтобы оболочка сама подбирала лучшую модель от разных производителей, начинать с Abacus или Genspark.</p>
 
 <h2>5. Если подписки Claude и ChatGPT уже оплачены</h2>
 <p>Astra рассматривала покупку с нуля. Для команды, у которой уже есть рабочие агенты (Claude Code, Cowork, Codex), свои MCP-коннекторы к почте, мессенджерам и файлам и сервер для фоновых задач, вопрос звучит иначе: чего именно не хватает и сколько стоит это добавить.</p>
@@ -216,6 +234,7 @@ li{margin:4px 0}
 <tr><td>Картинки, видео, озвучка</td><td>MCP-сервер к fal, ElevenLabs или ToRun в уже работающем агенте. Оплата по факту</td><td>Когда нужен готовый ролик без сборки своими руками: Genspark или Flowith</td></tr>
 <tr><td>Дешёвые модели на рутину (извлечение, сортировка, расшифровки)</td><td>Забрать API-кредиты подписок (Claude Max $100, ChatGPT Pro от $100) и использовать их своим ключом в n8n или шлюзе</td><td>Когда рутины много и она идёт по расписанию: Cloudflare Auto Router или OpenRouter Auto</td></tr>
 <tr><td>Один повторяемый процесс с записью в CRM</td><td>n8n со своим ключом и шагом согласования</td><td>Диспетчер здесь не нужен: процесс известен заранее</td></tr>
+<tr><td>Агент, который сам сидит на рутине с логинами и расписанием</td><td>Свой сервер с Claude и MCP-коннекторами по расписанию</td><td>Когда нужны браузер с вашими логинами, обучение по показу и работа через Slack или Teams: Grok Bot за $30</td></tr>
 <tr><td>Свободное поручение, которое само делится между Claude, GPT и Gemini</td><td>Своими средствами не закрывается</td><td>Это единственный случай, где Perplexity Multiagent или Abacus дают то, чего нет в подписках</td></tr>
 </table></div>
 <p><strong>Вывод.</strong> Покупка диспетчера оправдана, если пилот покажет, что раздача между производителями даёт заметно лучший результат, чем один сильный агент с хорошими инструментами. LLMRouterBench и мартовский тест говорят, что это не гарантировано. Остальные пробелы закрываются одним MCP-сервером или одним API-ключом.</p>
@@ -255,6 +274,7 @@ li{margin:4px 0}
 <h2>8. Метод и ограничения</h2>
 <ul>
 <li>Открыты все 76 ссылок из документа Astra, дополнительно 6 справочных страниц Perplexity и 3 внешних обзора. Все страницы ответили 01.12.2026.</li>
+<li>Grok Bot добавлен 01.12.2026 по официальным страницам grok.com и четырём внешним обзорам. В отсев пилота он не включён, потому что не выбирает модели разных производителей.</li>
 <li>Таблица моделей сверена программно с живым JSON OpenRouter.</li>
 <li>Не проверялись: фреймворки для разработчиков из раздела 5 Astra (LangGraph, CrewAI, ADK и другие), тарифы Vercel и Portkey, Microsoft Foundry, Bedrock. По ним замечаний нет, но и подтверждения нет.</li>
 <li>Баллы в рейтинге — моя оценка, а не измерение. Два внешних теста относятся к весенним версиям продуктов.</li>
