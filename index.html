@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-диспетчеры: независимая проверка и доработка • 1 декабря 2026</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1c1b19;--mute:#6b675f;--line:#e2ddd2;--acc:#0f6b5c;--acc2:#b4541a;--ok:#1d7a46;--fix:#a36a00;--no:#b3261e;--open:#5a5f6b;--bar:#0f6b5c}
+@media (prefers-color-scheme:dark){:root{--bg:#161614;--card:#1f1f1c;--ink:#ecebe6;--mute:#a09c92;--line:#34332e;--acc:#5fc7b3;--acc2:#e89a62;--ok:#63c58a;--fix:#e2b04a;--no:#f0877f;--open:#a8aebb;--bar:#3fa594}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+main{max-width:980px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:30px;line-height:1.2;margin:0 0 8px;letter-spacing:-.01em}
+h2{font-size:22px;margin:44px 0 12px;padding-top:8px;border-top:2px solid var(--line)}
+h3{font-size:17px;margin:22px 0 6px}
+p{margin:8px 0}
+a{color:var(--acc)}
+.sub{color:var(--mute);font-size:14px}
+.lead{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:10px;padding:16px 18px;margin:18px 0}
+.lead ol{margin:6px 0 0;padding-left:20px}
+.lead li{margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card h3{margin-top:0}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);background:transparent;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:center;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.ok{color:var(--ok)}.fix{color:var(--fix)}.no{color:var(--no)}.open{color:var(--open)}
+.rank{display:grid;grid-template-columns:210px 1fr 46px;gap:10px;align-items:center;margin:7px 0;font-size:15px}
+.rank .b{height:18px;background:var(--line);border-radius:5px;overflow:hidden}
+.rank .b i{display:block;height:100%;background:var(--bar);border-radius:5px}
+.rank.base .b i{background:var(--acc2)}
+.rank .s{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:13.5px;color:var(--mute)}
+.big{font-size:26px;font-weight:700;color:var(--acc)}
+code{font:13px ui-monospace,Menlo,monospace;background:var(--line);padding:1px 5px;border-radius:4px}
+ul{padding-left:20px;margin:6px 0}
+li{margin:4px 0}
+@media(max-width:640px){.rank{grid-template-columns:130px 1fr 36px}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<main>
+
+<h1>AI-диспетчеры для бизнеса: независимая проверка и доработка</h1>
+<p class="sub">Рецензия Claude (Fable 5.2) на исследование GPT-6.2 Astra «Универсальный AI-диспетчер для бизнеса • карта рынка на 1 декабря 2026 года». Дата проверки всех источников: 01.12.2026. Платные прогоны не проводились, выводы строятся на документации поставщиков, живом каталоге OpenRouter и внешних тестах.</p>
+
+<div class="lead">
+<strong>Главное за минуту</strong>
+<ol>
+<li><strong>Исследование Astra аккуратное.</strong> Я открыл все 76 ссылок и сверил около 40 ключевых утверждений: цены, лимиты, гранты подписок и таблица моделей сошлись. Грубых ошибок нет, есть одно устаревшее число (Flowith) и несколько важных пропусков.</li>
+<li><strong>Perplexity остаётся первым по качеству, но это самый дорогой вариант, и бюджет в нём не задаётся.</strong> Уровень усилий официально «не является лимитом расхода», отдельных настроек для дочерних агентов нет. В единственном найденном тесте на одинаковых задачах Perplexity победил, но исследовательская задача стоила около $18 против $0,56 у Manus.</li>
+<li><strong>Abacus недооценён.</strong> У его агента есть собственный режим Auto: «20+ моделей, оптимизация по качеству, цене и скорости», а уровни усилий прямо названы составами моделей разных производителей. Вопрос Astra «связан ли агент с RouteLLM» для закупки уже не главный.</li>
+<li><strong>Astra не сравнила кандидатов с тем, что уже оплачено.</strong> ChatGPT Agent и связка Claude Code + Cowork в независимых тестах идут вровень с Manus и Genspark. Диспетчер добавляет к ним в основном одно: раздачу работы между моделями разных производителей.</li>
+<li><strong>Порядок пилота стоит перевернуть.</strong> Сначала дешёвый отсев за ≈$95 (Abacus Pro, Genspark Plus, Manus Pro, ToRun Starter, Perplexity Pro) против контрольной связки на своих подписках. Perplexity Max за $200 покупать на месяц только если он проходит в финал.</li>
+</ol>
+</div>
+
+<h2>1. Рейтинг с баллами</h2>
+<p>Astra отказалась от баллов, чтобы не создавать видимость измерения. Я даю грубые оценки 0–5 по восьми критериям с весами, потому что без них нельзя увидеть, за счёт чего кандидат стоит на своём месте. Это экспертная оценка по документам и внешним тестам. Разницу меньше 5 баллов считайте ничьей.</p>
+
+<div class="card">
+<div class="rank"><span>1. Perplexity Computer</span><span class="b"><i style="width:82%"></i></span><span class="s">82</span></div>
+<div class="rank"><span>2. Genspark Super Agent</span><span class="b"><i style="width:76%"></i></span><span class="s">76</span></div>
+<div class="rank"><span>3. Abacus AI Agent</span><span class="b"><i style="width:73%"></i></span><span class="s">73</span></div>
+<div class="rank base"><span>вне рейтинга: свои подписки*</span><span class="b"><i style="width:68%"></i></span><span class="s">68</span></div>
+<div class="rank"><span>4. Manus</span><span class="b"><i style="width:63%"></i></span><span class="s">63</span></div>
+<div class="rank"><span>5. ToRun</span><span class="b"><i style="width:62%"></i></span><span class="s">62</span></div>
+<div class="rank"><span>6. Flowith 3.0</span><span class="b"><i style="width:54%"></i></span><span class="s">54</span></div>
+<div class="rank"><span>7. Poe Script Bots</span><span class="b"><i style="width:46%"></i></span><span class="s">46</span></div>
+<p class="note">* Контрольная связка: Claude Code / Cowork и ChatGPT Agent / Codex со своими MCP-коннекторами. Она уже оплачена, поэтому в рейтинг покупки не входит, но именно с ней надо сравнивать любую покупку.</p>
+</div>
+
+<div class="tw"><table>
+<tr><th>Критерий (вес)</th><th class="n">Perplexity</th><th class="n">Genspark</th><th class="n">Abacus</th><th class="n">Свои подписки</th><th class="n">Manus</th><th class="n">ToRun</th><th class="n">Flowith</th><th class="n">Poe</th></tr>
+<tr><td>Свободное поручение → готовый артефакт (20)</td><td class="n">5</td><td class="n">5</td><td class="n">4</td><td class="n">5</td><td class="n">4</td><td class="n">2</td><td class="n">4</td><td class="n">2</td></tr>
+<tr><td>Авто-раздача между моделями разных производителей (20)</td><td class="n">5</td><td class="n">3</td><td class="n">4</td><td class="n">1</td><td class="n">2</td><td class="n">3</td><td class="n">2</td><td class="n">2</td></tr>
+<tr><td>Видно, какая модель работала и сколько стоило (10)</td><td class="n">3</td><td class="n">3</td><td class="n">4</td><td class="n">3</td><td class="n">3</td><td class="n">5</td><td class="n">3</td><td class="n">3</td></tr>
+<tr><td>Контроль бюджета (10)</td><td class="n">2</td><td class="n">3</td><td class="n">3</td><td class="n">3</td><td class="n">2</td><td class="n">4</td><td class="n">2</td><td class="n">3</td></tr>
+<tr><td>Инструменты, коннекторы, CRM (15)</td><td class="n">5</td><td class="n">4</td><td class="n">4</td><td class="n">5</td><td class="n">4</td><td class="n">3</td><td class="n">2</td><td class="n">2</td></tr>
+<tr><td>Медиа: картинки, видео, голос (10)</td><td class="n">4</td><td class="n">5</td><td class="n">4</td><td class="n">2</td><td class="n">3</td><td class="n">5</td><td class="n">5</td><td class="n">4</td></tr>
+<tr><td>Цена входа (5)</td><td class="n">1</td><td class="n">4</td><td class="n">5</td><td class="n">5</td><td class="n">5</td><td class="n">5</td><td class="n">4</td><td class="n">4</td></tr>
+<tr><td>Независимые свидетельства (10)</td><td class="n">4</td><td class="n">3</td><td class="n">1</td><td class="n">4</td><td class="n">3</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td><strong>Итог из 100</strong></td><td class="n"><strong>82</strong></td><td class="n"><strong>76</strong></td><td class="n"><strong>73</strong></td><td class="n"><strong>68</strong></td><td class="n"><strong>63</strong></td><td class="n"><strong>62</strong></td><td class="n"><strong>54</strong></td><td class="n"><strong>46</strong></td></tr>
+</table></div>
+
+<h3>Что изменилось относительно порядка Astra</h3>
+<ul>
+<li><strong>Genspark и Abacus поменялись местами, но это ничья.</strong> У Genspark есть внешние измерения (xbench 63,5, полевой отчёт Magnet), сильнее медиа и есть работа прямо из Telegram. У Abacus лучше документирован выбор моделей и ниже цена, но независимых тестов я не нашёл ни одного.</li>
+<li><strong>Manus и ToRun почти равны.</strong> Manus дешёвый на задачу, но в сравнении на одинаковых задачах занял последнее место. ToRun даёт самый прозрачный счёт, но это молодой сервис без внешних проверок.</li>
+<li><strong>Первое место Perplexity опровергнуть не удалось</strong>, удалось его уточнить: это лучший по качеству и самый слабый по контролю расхода вариант.</li>
+</ul>
+
+<h2>2. Проверка утверждений Astra</h2>
+<p>Статусы: <span class="chip ok">подтверждено</span> <span class="chip fix">уточнено</span> <span class="chip no">опровергнуто</span> <span class="chip open">открыто</span>. Источник всегда первичный, дата редакции указана там, где страница её показывает.</p>
+
+<div class="tw"><table>
+<tr><th>Утверждение</th><th>Статус</th><th>Что показала проверка</th><th>Последствие</th></tr>
+
+<tr><td>Perplexity Multiagent: ведущий агент, до 16 агентов на разных моделях, взаимная проверка, Max и Enterprise Max</td><td><span class="chip ok">подтверждено</span></td><td>Анонс 17.11, релиз в журнале 24.11. Ведущий — Claude Fable 5.2, команда по умолчанию: Claude Opus 5.5, GPT 6.1 Sol, Gemini 4 Carbon. <a href="https://www.perplexity.ai/hub/blog/introducing-computer-multiagent">Блог</a> · <a href="https://www.perplexity.ai/changelog/multiagent-teammates-on-mobile-and-chrome-extension">релиз</a></td><td>Состав команды фиксирован поставщиком. Это раздача по ролям, а не расчёт самой выгодной модели на каждый шаг.</td></tr>
+
+<tr><td>«Название модели каждого внутреннего шага нуждается в проверке»</td><td><span class="chip fix">уточнено</span></td><td>В блоге прямо сказано: пользователь видит агентов и модели, на которых они работают, пока идёт задача. Стоимость по шагам не показывается, только кредиты за задачу. Курс: 100 кредитов = $1. <a href="https://www.perplexity.ai/help-center/en/articles/13838041-how-credits-work-on-perplexity">Справка о кредитах</a></td><td>Модели проверяются на экране. Цену шага получить нельзя, только сумму задачи.</td></tr>
+
+<tr><td>«Проверь, может ли пользователь выбрать только бюджет и получить оптимизацию по каждой ветви»</td><td><span class="chip no">опровергнуто</span></td><td>Справка (ред. 20.11): уровень усилий «не является лимитом расхода», «отдельных настроек для дочерних агентов нет». <a href="https://www.perplexity.ai/help-center/en/articles/20260917-effort-mode-in-perplexity-computer">Effort mode</a></td><td>Бюджет на задачу в Perplexity задать нельзя. По обзору Awesome Agents (апрель) есть только месячный потолок на аккаунт, и неудачные прогоны тоже списывают кредиты.</td></tr>
+
+<tr><td>Параллельная экспертиза с судьёй у Perplexity не упомянута</td><td><span class="chip fix">уточнено</span></td><td>У Perplexity есть отдельный режим Model Council: несколько моделей независимо отвечают на один вопрос, итог показывает согласие и расхождения. Число запусков зависит от плана.</td><td>Для спорных решений это отдельный и более дешёвый инструмент, чем Multiagent.</td></tr>
+
+<tr><td>Perplexity: Pro ≈$17, Max ≈$167 в месяц при оплате за год, 10 000 кредитов на Max</td><td><span class="chip ok">подтверждено</span></td><td>Витрина совпадает. 10 000 кредитов равны $100 работы. Разовый бонус 35 000 кредитов сгорает примерно за 30 дней. На платном Pro есть недельный объём Computer на уровне Light. <a href="https://www.perplexity.ai/enterprise/pricing">Цены</a></td><td>Computer можно попробовать на Pro за $20 без Max. Multiagent так не проверить.</td></tr>
+
+<tr><td>Abacus: Basic $10, Pro $20 всего, 20 и 30 тыс. кредитов, 3 задачи на Basic</td><td><span class="chip ok">подтверждено</span></td><td>Задача агента обычно стоит 500–1000 кредитов, то есть на Pro выходит 30–60 задач в месяц. Кредиты показываются по каждому сообщению. <a href="https://abacus.ai/help/chatllm-ai-super-assistant/faqs/billing">Биллинг</a></td><td>Самая низкая цена задачи среди многомодельных агентов.</td></tr>
+
+<tr><td>«Связь DeepAgent с RouteLLM требует сквозной демонстрации»</td><td><span class="chip fix">уточнено</span></td><td>У агента есть свой режим Auto: «20+ моделей, оптимизация по качеству, цене и скорости». Уровни названы составами: High = Opus 5.5 + Sol 6.2 + Neon, Max = Fable 5.2 + Astra 6 + Neon, xLow = открытые модели GLM 5.2 и Kimi 2.7. В Max код идёт в Fable, управление браузером в Astra. <a href="https://abacus.ai/help/chatllm-ai-super-assistant/deepagent">Справка агента</a></td><td>Многомодельная раздача по типу задачи документирована напрямую. Тот ли это роутер, что в API, остаётся неизвестным и для покупки неважно.</td></tr>
+
+<tr><td>Genspark: Plus $24,99, Pro $249,99, задача до 2 часов, HubSpot, Cross Check за кредиты</td><td><span class="chip ok">подтверждено</span></td><td>Дополнительно: недельная бесплатная квота покрывает режим Standard на платных планах, текстовая задача показывает цену после хода, медиа показывает цену до запуска. Есть работа через Telegram. <a href="https://www.genspark.ai/helpcenter/membership-plans">Планы</a> · <a href="https://www.genspark.ai/helpcenter/super-agent">Super Agent</a></td><td>На Plus обычные задачи почти не тратят кредиты. Кредиты уходят на Ultra, видео и звук.</td></tr>
+
+<tr><td>«Связь Auto-select Models в студии с Super Agent»</td><td><span class="chip open">открыто</span></td><td>Auto-select документирован только в AI Video. Какие текстовые модели использует Super Agent, официальная справка не говорит. Полевой отчёт Magnet (22.05) описывает «девять специализированных моделей» и раздачу подзадач. <a href="https://www.magnet.co/posts/the-new-ai-workstation">Magnet</a></td><td>Проверяется только прогоном: попросить журнал моделей в конце задачи.</td></tr>
+
+<tr><td>Manus: Free 300 кредитов в день, Pro от $20 и 4 000 кредитов, 20 задач одновременно</td><td><span class="chip ok">подтверждено</span></td><td><a href="https://help.manus.im/en/articles/11711111-what-is-the-current-membership-pricing-for-manus">Справка о тарифах</a></td><td>Без изменений.</td></tr>
+
+<tr><td>«Состав исполнителей Wide Research не установлен»</td><td><span class="chip open">открыто</span></td><td>Manus описывает субагентов как полные копии Manus. Magnet пишет о трёх собственных профилях и выборе между ними по задаче. Публичного списка сторонних моделей нет.</td><td>Manus решает задачу «много одинаковых исследований», а не «лучшая модель на шаг».</td></tr>
+
+<tr><td>xbench AgentIF: Manus 64,5, AutoClaw 79,9</td><td><span class="chip fix">уточнено</span></td><td>Числа верны, но в той же таблице пропущены Genspark 63,5 и ChatGPT-Agent 62,6 (все от 26.12.2025). <a href="https://xbench.org/agi/agentif">xbench</a></td><td>Manus, Genspark и ChatGPT Agent статистически равны. Преимущества Manus этот тест не показывает.</td></tr>
+
+<tr><td>ToRun: Auto фильтрует по возможностям и тарифу, ранжирует по опубликованным ставкам, запись на каждый вызов</td><td><span class="chip ok">подтверждено</span></td><td>Auto выбирает самую дешёвую модель из подходящих, при сбое переводит на соседнюю. Качество в выборе не участвует. <a href="https://torun.ai/docs/doc-model-routing-and-auto">Auto, ред. 15.09</a></td><td>Это роутер по цене. Для сложных шагов модель надо назначать вручную.</td></tr>
+
+<tr><td>«Показать, что ToRun сам строит граф из свободного поручения»</td><td><span class="chip open">открыто</span></td><td>В руководстве по Workflow (ред. 08.11) есть шаблоны и ручной конструктор. Генерации графа из текста я не нашёл. <a href="https://torun.ai/docs/doc-no-code-workflows">Узлы</a></td><td>Считать ToRun конструктором, а не диспетчером. Отсюда низкая оценка за свободное поручение.</td></tr>
+
+<tr><td>Flowith: Pro $19,90 в месяц, $17,91 при годовой оплате</td><td><span class="chip no">устарело</span></td><td>На витрине 01.12 идёт акция Black Pass: Go $9, Pro $19, Ultimate $44, Infinite $200. Докупать кредиты можно только на Ultimate и Infinite (подтверждено). Правила согласования действий помечены «пока недоступно». <a href="https://flowith.io/pricing/">Витрина</a> · <a href="https://flowith.io/docs/en/flo/settings/">настройки Flo</a></td><td>Цену сверять в день покупки. На место в рейтинге не влияет.</td></tr>
+
+<tr><td>Poe Script Bots: Python-бот соединяет модели, внешние действия надо проверять</td><td><span class="chip open">открыто</span></td><td>Код выполняется в песочнице и может вызывать любого бота Poe. Про запись во внешние системы руководство ничего не обещает. <a href="https://creator.poe.com/docs/script-bots/quick-start">Script Bots</a></td><td>Для CRM не подходит без отдельной проверки.</td></tr>
+
+<tr><td>Таблица моделей OpenRouter: 9 строк с ID, типами данных и ценами</td><td><span class="chip ok">подтверждено</span></td><td>Все девять строк совпали с живым JSON (469 моделей). Уточнение: у <code>mistralai/pixtral-large-2502</code> нет вызова инструментов, для агента нужен <code>mistral-large-4-0</code> ($0,70 / $2,10). 451 модель из 469 выдаёт только текст. <a href="https://openrouter.ai/api/v1/models">Каталог</a></td><td>Шлюз закрывает текст. Картинки, видео и голос в любом случае идут отдельными API.</td></tr>
+
+<tr><td>OpenRouter: комиссия 5,5% и 8% при покупке кредитов, BYOK без комиссии до $25 тыс. в месяц</td><td><span class="chip ok">подтверждено</span></td><td>У Fusion есть готовые наборы Quality и Budget, список сработавших моделей виден в Activity. <a href="https://openrouter.ai/pricing">Тариф</a> · <a href="https://openrouter.ai/openrouter/fusion/api">Fusion</a></td><td>Без изменений.</td></tr>
+
+<tr><td>Cloudflare Auto Router показывает выбранную модель, причину и ID решения</td><td><span class="chip ok">подтверждено</span></td><td>Заголовки ответа <code>cf-aig-routed-model</code>, <code>cf-aig-routing-reason</code>, <code>cf-aig-routing-decision-id</code>. Ред. 04.11. <a href="https://developers.cloudflare.com/ai-gateway/features/routing/auto-router/">Документация</a></td><td>Единственный из шлюзов, где причина выбора видна в каждом ответе.</td></tr>
+
+<tr><td>API-кредиты OpenAI: Pro $100/$200/$500, Business $20 и $100 за место, предел $500, нужны 7 дней подписки, Plus не входит</td><td><span class="chip ok">подтверждено</span></td><td>Страница обновлена менее чем за сутки до проверки, условия подвижны. Грант не увеличивает лимиты ChatGPT и Codex. <a href="https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions">Условия</a></td><td>Перед расчётом на грант открыть страницу ещё раз.</td></tr>
+
+<tr><td>API-кредиты Claude: Max $100, Ultra $200, Team $20 и $100 за место, предел $500</td><td><span class="chip fix">уточнено</span></td><td>Кредит действует в Claude API, Agent SDK и Managed Agents. Не действует в интерактивном Claude Code, на Bedrock, Vertex и Foundry и в сторонних приложениях с привязанным биллингом. Привязать можно одну организацию Console, сменить её можно только через поддержку. <a href="https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans">Условия</a></td><td>Через посредника грант работает только с собственным ключом Console (BYOK). Баланс посредника грант не тратит, платный fallback оплачивает посредник с вашей карты.</td></tr>
+
+<tr><td>Google: Pro $10, Ultra 5x $40, Ultra 20x $100 кредитов разработчика в месяц</td><td><span class="chip ok">подтверждено</span></td><td><a href="https://developers.google.com/profile/help/benefits?hl=en">FAQ программы</a></td><td>Без изменений.</td></tr>
+
+<tr><td>LLMRouterBench: коммерческие роутеры не показали устойчивого превосходства над простой стратегией</td><td><span class="chip ok">подтверждено</span></td><td>400 тыс. примеров, 21 набор, 33 модели. Авторы добавляют: аккуратный подбор малого пула важнее его размера. <a href="https://arxiv.org/abs/2601.07206">arXiv 2601.07206</a></td><td>«20+ моделей» в рекламе само по себе ничего не значит.</td></tr>
+
+<tr><td>Цены fal: Nano Banana 2 $0,08, Pro $0,15, ElevenLabs $0,10 за 1 000 символов, Seedance 2.0 $0,3034 за секунду</td><td><span class="chip ok">подтверждено</span></td><td>Пример расчёта Astra ($0,06, $0,16, $2,69) сходится. <a href="https://fal.ai/pricing">fal</a></td><td>Без изменений.</td></tr>
+
+<tr><td>Экономика пилота: вклад 180 ₽ с банки, 100 банок на бюджет 18 000 ₽, 450 ₽ и 40 заказов при двух банках</td><td><span class="chip ok">подтверждено</span></td><td>Пересчитано вручную.</td><td>Эталон годится.</td></tr>
+
+<tr><td>«Публичного сравнения всех семи лидеров обнаружить не удалось»</td><td><span class="chip fix">уточнено</span></td><td>Всех семи действительно нет. Но есть два частичных сравнения, которые Astra не использовала. Они разобраны в следующем разделе.</td><td>Появились внешние данные о цене задачи и о контрольной связке.</td></tr>
+</table></div>
+
+<h2>3. Независимые тесты, которых не было у Astra</h2>
+<div class="grid">
+<div class="card">
+<h3>Одинаковые задачи и учёт каждого доллара</h3>
+<p class="sub">AI blew my mind, 22.03.2026</p>
+<p>Perplexity Computer, Claude Code, Claude Cowork и Manus получили два одинаковых поручения. Результаты вслепую ранжировал совет из четырёх моделей.</p>
+<ul>
+<li>Perplexity выиграл обе задачи.</li>
+<li>Исследовательское досье: Perplexity ≈$18, Manus ≈$0,56.</li>
+<li>Приложение: Perplexity ≈$7,92, Manus ≈$0,47.</li>
+<li>Manus в задаче с новостями занял последнее место: общие формулировки и битые ссылки.</li>
+<li>Вывод автора: если платить за одно, брать Claude, потому что Cowork и Claude Code идут в одной подписке.</li>
+</ul>
+<p class="note">Версии мартовские, до Multiagent. <a href="https://aiblewmymind.substack.com/p/perplexity-computer-vs-claude-code-cowork-manus-comparison">Источник</a></p>
+</div>
+<div class="card">
+<h3>Семь платформ на клиентских задачах</h3>
+<p class="sub">Magnet, 22.05.2026</p>
+<p>Агентство восемь недель гоняло реальные процессы через Perplexity Computer, Hermes Agent, OpenClaw, Manus, Claude Cowork, ChatGPT Agent и Genspark.</p>
+<ul>
+<li>Главное различие платформ: оркестрация, память и работа между сессиями, а не сила модели.</li>
+<li>Perplexity: маршрутизация между моделями реальна.</li>
+<li>Manus: выбор только между собственными профилями.</li>
+<li>Genspark: раздача подзадач специализированным моделям, сильное медиа.</li>
+</ul>
+<p class="note">Полевой отчёт без единой метрики. Abacus, ToRun, Flowith и Poe не участвовали. <a href="https://www.magnet.co/posts/the-new-ai-workstation">Источник</a></p>
+</div>
+<div class="card">
+<h3>xbench AgentIF-OneDay</h3>
+<p class="sub">104 задачи с файлами, 767 пунктов оценки</p>
+<ul>
+<li>AutoClaw (Zhipu) 79,9 — оценка 09.05.2026</li>
+<li>Manus 64,5</li>
+<li>Genspark 63,5</li>
+<li>ChatGPT-Agent 62,6</li>
+<li>MiniMax-Agent 56,2</li>
+</ul>
+<p class="note">Четыре нижние строки оценены 26.12.2025, версии старые. Perplexity и Abacus в таблице нет. <a href="https://xbench.org/agi/agentif">Источник</a></p>
+</div>
+</div>
+<p><strong>Что из этого следует.</strong> Данных о качестве хватает, чтобы оставить Perplexity первым. Данных о цене хватает, чтобы не покупать его первым: разница в стоимости задачи с Manus в мартовском тесте составила 17–32 раза. Обычная подписка ChatGPT или Claude по качеству стоит рядом со специализированными агентами, поэтому она обязана быть контрольной группой пилота.</p>
+
+<h2>4. Деньги: цена входа и цена задачи</h2>
+<div class="tw"><table>
+<tr><th>Продукт</th><th>Вход в месяц</th><th>Что включено</th><th>Ориентир цены задачи</th><th>Как ограничить расход</th></tr>
+<tr><td>Perplexity Max</td><td>≈$167 при оплате за год (витрина), $200 помесячно (по обзорам)</td><td>10 000 кредитов ($100 работы) и разовый бонус 35 000</td><td>Отчёт 350–950 кредитов, дашборд 2 400–9 800, приложение от 15 000. Multiagent дороже Ultra</td><td>Только месячный потолок аккаунта. На задачу лимита нет</td></tr>
+<tr><td>Perplexity Pro</td><td>$20</td><td>Недельный объём Computer на уровне Light и разовый бонус 4 000 кредитов</td><td>То же, но без Multiagent</td><td>Без кредитов работает только Light</td></tr>
+<tr><td>Genspark Plus</td><td>$24,99</td><td>10 000 кредитов и недельная бесплатная квота на Standard</td><td>Standard 10–60 кредитов за ход, Ultra 50–500</td><td>Режим Ask First, цена медиа до запуска</td></tr>
+<tr><td>Abacus Pro</td><td>$20</td><td>30 000 кредитов, часть моделей без лимита</td><td>500–1 000 кредитов за задачу агента</td><td>Режим xLow, счётчик кредитов по сообщениям</td></tr>
+<tr><td>Manus Pro</td><td>от $20</td><td>от 4 000 кредитов, 20 задач одновременно</td><td>≈90–110 кредитов (≈$0,5) по мартовскому тесту</td><td>Остаток кредитов</td></tr>
+<tr><td>ToRun Starter</td><td>$9,99</td><td>Лимит Runs по тарифу, BYOK со сниженной комиссией</td><td>Цена показана до запуска каждого шага</td><td>Бюджет и таймаут на каждом шаге</td></tr>
+</table></div>
+<p class="note">Цены задач у Perplexity и Genspark взяты из справки поставщиков, у Manus из одного внешнего теста. Это диапазоны, а не котировки.</p>
+
+<h2>5. Если подписки Claude и ChatGPT уже оплачены</h2>
+<p>Astra рассматривала покупку с нуля. Для команды, у которой уже есть рабочие агенты (Claude Code, Cowork, Codex), свои MCP-коннекторы к почте, мессенджерам и файлам и сервер для фоновых задач, вопрос звучит иначе: чего именно не хватает и сколько стоит это добавить.</p>
+<div class="tw"><table>
+<tr><th>Чего не хватает</th><th>Самый дешёвый способ добавить</th><th>Когда нужен отдельный диспетчер</th></tr>
+<tr><td>Второе мнение другой модели по важному решению</td><td>OpenRouter Fusion или Perplexity Model Council на одну задачу. Либо вручную: тот же вопрос в Claude и ChatGPT, затем сверка</td><td>Когда такие решения идут потоком и сверять вручную некому</td></tr>
+<tr><td>Картинки, видео, озвучка</td><td>MCP-сервер к fal, ElevenLabs или ToRun в уже работающем агенте. Оплата по факту</td><td>Когда нужен готовый ролик без сборки своими руками: Genspark или Flowith</td></tr>
+<tr><td>Дешёвые модели на рутину (извлечение, сортировка, расшифровки)</td><td>Забрать API-кредиты подписок (Claude Max $100, ChatGPT Pro от $100) и использовать их своим ключом в n8n или шлюзе</td><td>Когда рутины много и она идёт по расписанию: Cloudflare Auto Router или OpenRouter Auto</td></tr>
+<tr><td>Один повторяемый процесс с записью в CRM</td><td>n8n со своим ключом и шагом согласования</td><td>Диспетчер здесь не нужен: процесс известен заранее</td></tr>
+<tr><td>Свободное поручение, которое само делится между Claude, GPT и Gemini</td><td>Своими средствами не закрывается</td><td>Это единственный случай, где Perplexity Multiagent или Abacus дают то, чего нет в подписках</td></tr>
+</table></div>
+<p><strong>Вывод.</strong> Покупка диспетчера оправдана, если пилот покажет, что раздача между производителями даёт заметно лучший результат, чем один сильный агент с хорошими инструментами. LLMRouterBench и мартовский тест говорят, что это не гарантировано. Остальные пробелы закрываются одним MCP-сервером или одним API-ключом.</p>
+
+<h2>6. Доработанный пилот «Продажи мёда»</h2>
+<p>Входной набор, поручение и эталон экономики Astra оставляю без изменений: они составлены грамотно и пересчёт сходится. Меняю три вещи.</p>
+<h3>Контрольная группа</h3>
+<p>У Astra контроль — это «одна сильная модель на все текстовые этапы». Добавляю вторую контрольную связку: тот агент, которым команда уже пользуется (Claude Code или Cowork, ChatGPT Agent или Codex), со своими коннекторами и одним медиа-MCP. Если диспетчер не обходит её по доле принятых комплектов или по минутам человека, покупать его незачем.</p>
+<h3>Порядок и бюджет</h3>
+<div class="tw"><table>
+<tr><th>Этап</th><th>Кто участвует</th><th>Что делаем</th><th>Деньги</th></tr>
+<tr><td>1. Отсев</td><td>Abacus Pro, Genspark Plus, Manus Pro, ToRun Starter, Perplexity Pro (уровень Light) и контрольная связка</td><td>Короткий прогон: план, расчёт маржи, одна запись в учебную CRM, одно изображение. Неверная формула снимает кандидата</td><td>≈$95 за месяц подписок</td></tr>
+<tr><td>2. Финал</td><td>Два лучших и контрольная связка. Perplexity Max добавляется, если его Pro-версия прошла отсев</td><td>По три полных прогона с роликом и озвучкой. Слепая оценка двумя рецензентами</td><td>до $200 за месяц Max и расход кредитов финалистов</td></tr>
+<tr><td>3. Решение</td><td></td><td>Сравнить стоимость принятого комплекта и минуты человека с контрольной связкой</td><td></td></tr>
+</table></div>
+<p>Flowith и Poe в отсев не беру: у первого запись во внешние системы не документирована, у второго нет готового исполнителя свободного поручения. Их стоит добавить, только если главным окажется совместная работа над роликом на холсте.</p>
+<h3>Дополнительные проверки</h3>
+<ul>
+<li><strong>Потолок расхода.</strong> Перед каждым прогоном записать остаток кредитов. У Perplexity заранее выставить месячный потолок аккаунта, потому что лимита на задачу нет и неудачные попытки тоже оплачиваются.</li>
+<li><strong>Журнал моделей.</strong> У Perplexity снять скриншот панели агентов, у Abacus включить показ кредитов по сообщениям, у ToRun выгрузить записи биллинга. У Genspark и Manus попросить список моделей в итоговом отчёте и пометить его как «со слов агента».</li>
+<li><strong>Русский язык.</strong> Отдельно оценить кириллицу на этикетке, произношение в озвучке и субтитры. Внешние тесты этого не измеряли.</li>
+<li><strong>Оплата и регион.</strong> До пилота убедиться, что каждый сервис принимает имеющийся способ оплаты и открывается из нужной страны. Ни Astra, ни я этого не проверяли.</li>
+</ul>
+
+<h2>7. Что можно узнать только пробным запуском</h2>
+<ul>
+<li>Даёт ли Multiagent лучший комплект, чем Ultra и чем контрольная связка, и во сколько раз дороже.</li>
+<li>Какие модели на самом деле выбирает Auto у Abacus на простых и сложных шагах одной задачи.</li>
+<li>Какие текстовые модели работают внутри Genspark Super Agent и Manus Wide Research.</li>
+<li>Создаёт ли повтор того же поручения дубль в CRM у каждого кандидата.</li>
+<li>Сколько кредитов списывается за сбой и за остановку задачи.</li>
+<li>Возвращает ли MCP-сервер ToRun готовый файл в рабочий агент и сколько это стоит.</li>
+<li>Засчитывается ли вызов с собственным ключом Console или OpenAI через выбранный шлюз в счёт гранта подписки. Проверка: один маленький вызов и сверка баланса организации.</li>
+<li>Качество русской озвучки и кириллицы на изображениях у каждого медиа-маршрута.</li>
+</ul>
+
+<h2>8. Метод и ограничения</h2>
+<ul>
+<li>Открыты все 76 ссылок из документа Astra, дополнительно 6 справочных страниц Perplexity и 3 внешних обзора. Все страницы ответили 01.12.2026.</li>
+<li>Таблица моделей сверена программно с живым JSON OpenRouter.</li>
+<li>Не проверялись: фреймворки для разработчиков из раздела 5 Astra (LangGraph, CrewAI, ADK и другие), тарифы Vercel и Portkey, Microsoft Foundry, Bedrock. По ним замечаний нет, но и подтверждения нет.</li>
+<li>Баллы в рейтинге — моя оценка, а не измерение. Два внешних теста относятся к весенним версиям продуктов.</li>
+<li>Справка Perplexity (20.11) и журнал релизов (24.11) расходятся в том, на каких платформах доступен Multiagent. Верю более свежему журналу: веб, iOS, Android, Mac.</li>
+</ul>
+<p class="note">Подготовил Claude (Fable 5.2) по запросу владельца исследования. Исходный документ: GPT-6.2 Astra, 01.12.2026.</p>
+
+</main>
+</body>
+</html>
